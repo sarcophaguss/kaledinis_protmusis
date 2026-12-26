@@ -1352,8 +1352,24 @@ async function playClip() {
   const limit = (Q.clipLength || R.timeLimit) * 1000;
   try {
     if (!Q.audio) throw new Error("nenurodytas failas");
-    clipEl.src = `${Q.audio}#t=${Number(Q.start) || 0}`;
+    const startSec = Number(Q.start) || 0;
+    clipEl.volume = 1;
+    clipEl.src = Q.audio;
+    if (startSec > 0) {
+      await new Promise((res, rej) => {
+        if (clipEl.readyState >= 1) { res(); return; }
+        clipEl.addEventListener("loadedmetadata", res, { once: true });
+        clipEl.addEventListener("error", () => rej(clipEl.error || new Error("nepavyko įkelti")), { once: true });
+      });
+      clipEl.currentTime = startSec;
+    }
     await clipEl.play();
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: `Muzikinis turas · ${g.q + 1} daina`,
+        artist: "Kalėdinis protmūšis"
+      });
+    }
     setMusicMsg("");
     clipStopTimer = setTimeout(() => {
       const v = clipEl.volume;

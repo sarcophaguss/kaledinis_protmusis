@@ -160,24 +160,87 @@
       "questions": [
         {
           "audio": "audio/daina1.mp3",
-          "start": 0,
-          "clipLength": 30,
+          "start": 1,
+          "clipLength": 35,
           "artist": "Mariah Carey",
-          "song": "All I Want for Christmas Is You"
+          "song": "My All"
         },
         {
           "audio": "audio/daina2.mp3",
-          "start": 0,
-          "clipLength": 30,
-          "artist": "Queen",
-          "song": "Bohemian Rhapsody"
+          "start": 14,
+          "clipLength": 35,
+          "artist": "Duke Dumont",
+          "artistAliases": ["Duke Demont"],
+          "song": "Ocean Drive"
         },
         {
           "audio": "audio/daina3.mp3",
           "start": 0,
-          "clipLength": 30,
-          "artist": "Antis",
-          "song": "Zombiai"
+          "clipLength": 35,
+          "artist": "Drake",
+          "artistAliases": ["Majid Jordan", "Drake Majid Jordan"],
+          "song": "Summers Over Interlude",
+          "songAliases": ["Summer's Over Interlude", "Summers Over"]
+        },
+        {
+          "audio": "audio/daina4.mp3",
+          "start": 0,
+          "clipLength": 35,
+          "artist": "Season 25",
+          "artistAliases": ["Season25"],
+          "song": "Shotta's",
+          "songAliases": ["Shottas", "Shotta"]
+        },
+        {
+          "audio": "audio/daina5.mp3",
+          "start": 1,
+          "clipLength": 35,
+          "artist": "Free Finga",
+          "artistAliases": ["Free Finga ir Evita Cololo", "Free Finga feat Evita Cololo", "Free Finga Evita Cololo"],
+          "song": "Taurė",
+          "songAliases": ["Taure"]
+        },
+        {
+          "audio": "audio/daina6.mp3",
+          "start": 0,
+          "clipLength": 35,
+          "artist": "OG Version",
+          "artistAliases": ["OG Version Furytto", "OG Version ir Furytto", "OG Version feat Furytto"],
+          "song": "Švęsti šventę",
+          "songAliases": ["Svesti svente", "Šventę švęst", "Svente svest", "Švęst šventę", "Svest svente"]
+        },
+        {
+          "audio": "audio/daina7.mp3",
+          "start": 1,
+          "clipLength": 35,
+          "artist": "Frank Ocean",
+          "song": "Sweet Life"
+        },
+        {
+          "audio": "audio/daina8.mp3",
+          "start": 0,
+          "clipLength": 35,
+          "artist": "SEL",
+          "artistAliases": ["Egidijus Dragūnas"],
+          "song": "Aš tik noriu",
+          "songAliases": ["As tik noriu"]
+        },
+        {
+          "audio": "audio/daina9.mp3",
+          "start": 0,
+          "clipLength": 35,
+          "artist": "Travis Scott",
+          "artistAliases": ["Travis Scott Swae Lee Chief Keef"],
+          "song": "Nightcrawler"
+        },
+        {
+          "audio": "audio/daina10.mp3",
+          "start": 1,
+          "clipLength": 35,
+          "artist": "Lauris Reiniks",
+          "artistAliases": ["Lauris Reinikis"],
+          "song": "Širdis sudegus tyliai",
+          "songAliases": ["Sirdis sudegus tyliai", "Aš bėgu", "As begu"]
         }
       ]
     }

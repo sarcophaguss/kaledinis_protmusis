@@ -1,0 +1,622 @@
+/* =====================================================================
+   base.css – Kalėdinė pikselinio stiliaus (Pixel Art) pagrindinė tema:
+   - Šriftas: Pixel Sleigh (su pilna lietuviška abėcėle) + Pixelify Sans
+   - Raudona antraštė su „Chrome Dino“ tipo Kalėdų Senelio ir 3 elnių bėgimu
+   - Šiltai baltas sniego fonas su nuolat krentančiomis snaigėmis
+   - Žalia poraštė su šonuose išlendančiomis sniego pusnimis
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap");
+
+@font-face {
+  font-family: "Pixel Sleigh";
+  src: url("../fonts/PixelSleigh-LT.ttf") format("truetype");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Kalėdinė raudona antraštė (Header) */
+  --header-bg: #b9232f;
+  --header-top: #cf2f3c;
+  --header-dark: #7a121b;
+  --header-border: #3d070c;
+  --header-text: #fff9ee;
+
+  /* Kalėdinis sniego baltumo pagrindas (Body) */
+  --bg: #f8f5ed;
+  --bg-dot: #ece6d8;
+  --card: #ffffff;
+  --card-alt: #f2ece0;
+  --panel: #ffffff;
+  --panel-strong: #f4efe3;
+
+  /* Kalėdinė eglės žalia poraštė (Footer) */
+  --footer-bg: #1d6b3b;
+  --footer-top: #27854b;
+  --footer-dark: #114424;
+  --footer-border: #0a2915;
+  --footer-text: #f9f6ec;
+
+  /* Tekstas ir pikseliniai rėmai */
+  --text: #1b2821;
+  --ink: #1b2821;
+  --muted: #52665c;
+  --border: #1b2821;
+  --pixel-shadow: #1b2821;
+  --soft-shadow: #cfc7b4;
+
+  /* Šventiniai akcentai */
+  --accent: #d9910b;
+  --accent-bright: #ffd24c;
+  --accent2: #c92a35;
+  --accent3: #1e7a44;
+  --good: #1e8248;
+  --good-bg: #dff5e7;
+  --bad: #c92a35;
+  --bad-bg: #fde4e7;
+
+  /* A / B / C / D kalėdinės mygtukų spalvos */
+  --opt0: #c92a35; /* Kalėdų uogų raudona */
+  --opt1: #246eb9; /* Žiemos ledo mėlyna */
+  --opt2: #d1870a; /* Šventinio aukso / meduolių */
+  --opt3: #1e7a44; /* Eglės žalia */
+
+  /* Šriftai – visur Pixel Sleigh */
+  --font-display: "Pixel Sleigh", "Pixelify Sans", monospace;
+  --font-body: "Pixel Sleigh", "Pixelify Sans", monospace;
+
+  --radius: 0px;
+  --ease-out: steps(6, end);
+  --ease-back: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --team: #c92a35;
+}
+
+/* Visuose turuose išlieka ta pati pagrindinė kalėdinė tema,
+   keičiasi tik subtilus akcento atspalvis ant detalių */
+body[data-theme="christmas"] {
+  --accent: #c92a35;
+  --accent2: #1e7a44;
+}
+body[data-theme="neon"] {
+  --accent: #246eb9;
+  --accent2: #c92a35;
+}
+body[data-theme="concert"] {
+  --accent: #b8541c;
+  --accent2: #1e7a44;
+}
+body[data-theme="final"] {
+  --accent: #d9910b;
+  --accent2: #c92a35;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  /* Šiltas sniego baltumo pikselinis fonas */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, #f3efe4 0%, #faf8f2 30%, #faf8f2 75%, #eef4f7 100%);
+  background-size: 20px 20px, 100% 100%;
+  image-rendering: pixelated;
+  font-synthesis: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+}
+
+p { margin: 0; line-height: 1.38; }
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+  color: inherit;
+}
+
+kbd {
+  font-family: var(--font-body);
+  font-size: 0.78em;
+  padding: 0.14em 0.42em;
+  background: #fff6dc;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  display: inline-block;
+  line-height: 1.1;
+}
+
+code {
+  font-family: var(--font-body);
+  background: var(--card-alt);
+  border: 2px solid var(--ink);
+  padding: 0.1em 0.4em;
+}
+
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+.ico {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.12em;
+  flex: none;
+  shape-rendering: crispEdges;
+}
+
+/* ---------------- Pikselinės kortelės / rėmai ---------------- */
+.panel {
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--ink);
+  box-shadow:
+    inset 3px 3px 0 #ffffff,
+    inset -3px -3px 0 #dfd8c8,
+    5px 5px 0 var(--soft-shadow);
+}
+
+/* ---------------- Pikseliniai mygtukai ---------------- */
+.cbtn {
+  font: 700 1.05rem/1.15 var(--font-body);
+  padding: 0.65rem 1.05rem;
+  border: 3px solid var(--ink);
+  background: #fffaf0;
+  color: var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #d8d0be,
+    4px 4px 0 var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), background 0.12s;
+}
+.cbtn:hover:not(:disabled) {
+  background: #fff0c9;
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #d8d0be,
+    5px 5px 0 var(--ink);
+}
+.cbtn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow:
+    inset 2px 2px 0 #d8d0be,
+    1px 1px 0 var(--ink);
+}
+.cbtn:focus-visible {
+  outline: 3px dashed var(--accent2);
+  outline-offset: 2px;
+}
+.cbtn.primary {
+  background: #e32f3c;
+  color: #fffdf7;
+  box-shadow:
+    inset 2px 2px 0 #ff7580,
+    inset -2px -2px 0 #991620,
+    4px 4px 0 var(--ink);
+}
+.cbtn.primary:hover:not(:disabled) {
+  background: #f03c49;
+}
+.cbtn.primary kbd {
+  background: #ffd55a;
+  color: var(--ink);
+}
+.cbtn.good {
+  background: #238c4e;
+  color: #ffffff;
+  box-shadow:
+    inset 2px 2px 0 #55bd7e,
+    inset -2px -2px 0 #13542d,
+    4px 4px 0 var(--ink);
+}
+.cbtn.bad,
+.cbtn.danger:hover:not(:disabled) {
+  background: #c92a35;
+  color: #ffffff;
+  box-shadow:
+    inset 2px 2px 0 #f26b75,
+    inset -2px -2px 0 #80131b,
+    4px 4px 0 var(--ink);
+}
+.cbtn.big {
+  font-size: 1.25rem;
+  padding: 0.85rem 1.45rem;
+}
+.cbtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =====================================================================
+   RAUDONA ANTRAŠTĖ SU „CHROME DINO“ TIPO KALĖDŲ SENELIO IR 3 ELNIŲ SCENA
+   ===================================================================== */
+.tv-top,
+.p-head {
+  position: relative;
+  background: linear-gradient(180deg, var(--header-top) 0%, var(--header-bg) 75%, var(--header-dark) 100%) !important;
+  color: var(--header-text);
+  border-bottom: 4px solid var(--header-border) !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.22), 0 4px 0 rgba(27, 40, 33, 0.16);
+  overflow: hidden;
+}
+
+.sleigh-runner {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sr-track {
+  position: absolute;
+  left: 0;
+  width: 200%;
+  display: flex;
+  will-change: transform;
+}
+.sr-tile {
+  width: 50%;
+  height: 100%;
+  flex: none;
+}
+.sr-tile svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Fonas juda IŠ KAIRĖS Į DEŠINĘ (nuo -50% iki 0%) */
+@keyframes scrollLeftToRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.sr-far {
+  bottom: 7px;
+  height: 78%;
+  opacity: 0.65;
+  animation: scrollLeftToRight 34s linear infinite;
+}
+.sr-mid {
+  bottom: 6px;
+  height: 74%;
+  opacity: 0.88;
+  animation: scrollLeftToRight 17s linear infinite;
+}
+.sr-ground {
+  bottom: 0;
+  height: 8px;
+  animation: scrollLeftToRight 6.5s linear infinite;
+}
+
+/* Kalėdų Senelis rogėse su 3 elniais (vietoje Chrome dinozauro) */
+.sr-hero {
+  position: absolute;
+  right: clamp(12px, 14%, 220px);
+  bottom: 5px;
+  height: 68%;
+  max-height: 44px;
+  min-height: 22px;
+  aspect-ratio: 112 / 24;
+  z-index: 1;
+  animation: sleighBob 0.48s steps(2, end) infinite;
+}
+.sleigh-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(2px 2px 0 rgba(45, 5, 10, 0.7));
+}
+
+@keyframes sleighBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* 2 kadrų pikselinis 3 elnių šuoliavimas */
+.deer .legs-b { opacity: 0; }
+.deer.d1 .legs-a { animation: frameA 0.28s steps(1, end) infinite; }
+.deer.d1 .legs-b { animation: frameB 0.28s steps(1, end) infinite; }
+.deer.d2 .legs-a { animation: frameA 0.28s steps(1, end) -0.09s infinite; }
+.deer.d2 .legs-b { animation: frameB 0.28s steps(1, end) -0.09s infinite; }
+.deer.d3 .legs-a { animation: frameA 0.28s steps(1, end) -0.18s infinite; }
+.deer.d3 .legs-b { animation: frameB 0.28s steps(1, end) -0.18s infinite; }
+
+.deer.d1 { animation: deerHop 0.28s steps(2, end) infinite; }
+.deer.d2 { animation: deerHop 0.28s steps(2, end) -0.09s infinite; }
+.deer.d3 { animation: deerHop 0.28s steps(2, end) -0.18s infinite; }
+
+@keyframes frameA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes frameB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes deerHop { 0%, 100% { transform: translate(2px, 5px); } 50% { transform: translate(2px, 4px); } }
+.deer.d2 { animation-name: deerHop2; }
+.deer.d3 { animation-name: deerHop3; }
+@keyframes deerHop2 { 0%, 100% { transform: translate(24px, 6px); } 50% { transform: translate(24px, 5px); } }
+@keyframes deerHop3 { 0%, 100% { transform: translate(46px, 5px); } 50% { transform: translate(46px, 4px); } }
+
+.sleigh-sparks {
+  animation: frameA 0.22s steps(1, end) infinite;
+}
+
+/* Antraštės HUD elementai virš animacijos */
+.tv-top > :not(.sleigh-runner),
+.p-head > :not(.sleigh-runner) {
+  position: relative;
+  z-index: 2;
+}
+
+/* =====================================================================
+   ŽALIA PORAŠTĖ SU ŠONINĖMIS PIKSELINĖMIS SNIEGO PUSNIMIS
+   ===================================================================== */
+.control-bar,
+.p-foot {
+  position: relative;
+  background: linear-gradient(180deg, var(--footer-top) 0%, var(--footer-bg) 70%, var(--footer-dark) 100%) !important;
+  color: var(--footer-text);
+  border-top: 4px solid var(--footer-border) !important;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.2);
+  overflow: visible !important;
+}
+
+.footer-drifts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.pixel-snow-rim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #ffffff 0 18px,
+      #dfeffb 18px 28px,
+      transparent 28px 44px
+    );
+  border-bottom: 2px solid #bcd8ee;
+  opacity: 0.9;
+}
+.pixel-drift {
+  position: absolute;
+  bottom: -4px;
+  width: clamp(62px, 9.5vw, 145px);
+  height: clamp(18px, 2.5vw, 36px);
+  pointer-events: none;
+}
+.pixel-drift.left { left: 0; }
+.pixel-drift.right { right: 0; }
+.pixel-drift svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.control-bar > :not(.footer-drifts),
+.p-foot > :not(.footer-drifts) {
+  position: relative;
+  z-index: 5;
+}
+
+/* =====================================================================
+   NUOLAT KRENTANČIOS PIKSELINĖS SNAIGĖS (IŠ HEADER Į FOOTER)
+   ===================================================================== */
+#bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fx-scene {
+  position: absolute;
+  inset: 0;
+}
+.flake {
+  position: absolute;
+  top: -32px;
+  left: var(--x);
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
+  opacity: var(--o, 0.8);
+  animation: snowFall var(--dur) linear var(--delay) infinite;
+  will-change: transform;
+}
+.flake svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation: snowSway calc(var(--dur) / 3.5) steps(6, end) var(--delay) infinite alternate;
+}
+@keyframes snowFall {
+  from { transform: translate3d(0, -2vh, 0); }
+  to { transform: translate3d(0, 106vh, 0); }
+}
+@keyframes snowSway {
+  from { transform: translateX(calc(var(--sw, 18px) * -1)); }
+  to { transform: translateX(var(--sw, 18px)); }
+}
+
+/* ---------------- Pikselinis žiedinis laikmatis ---------------- */
+.ring-timer {
+  position: relative;
+  width: var(--rt-size, 6.6rem);
+  aspect-ratio: 1;
+  flex: none;
+}
+.ring-timer svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+  filter: drop-shadow(4px 4px 0 var(--ink));
+}
+.rt-track {
+  fill: none;
+  stroke: #e5decb;
+  stroke-width: 9;
+  stroke-dasharray: 8 3;
+}
+.rt-bar {
+  fill: none;
+  stroke: var(--accent3);
+  stroke-width: 9;
+  stroke-linecap: butt;
+  transition: stroke 0.2s;
+}
+.rt-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 calc(var(--rt-size, 6.6rem) * 0.34) / 1 var(--font-display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ring-timer.danger {
+  animation: rtPulse 0.7s steps(2, end) infinite;
+}
+.ring-timer.danger .rt-bar {
+  stroke: var(--bad);
+}
+.ring-timer.danger .rt-num {
+  color: var(--bad);
+}
+.ring-timer.done .rt-num { color: var(--muted); }
+.ring-timer.finished .rt-num { color: var(--good); }
+@keyframes rtPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ---------------- Pikselinis ekvalaizeris ---------------- */
+.equalizer {
+  width: 100%;
+  height: 100%;
+  background: #fffaf0;
+  border: 3px solid var(--ink);
+  padding: 6px;
+  box-shadow: 4px 4px 0 var(--soft-shadow);
+}
+.equalizer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------------- Pikselinė smūginė banga / blyksnis / konfeti ---------------- */
+.shockwave {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 22vmin;
+  height: 22vmin;
+  margin: -11vmin 0 0 -11vmin;
+  border: 8px solid var(--c);
+  box-shadow: 0 0 0 4px var(--ink);
+  pointer-events: none;
+  z-index: 60;
+  animation: shock 1s steps(10, end) both;
+}
+@keyframes shock {
+  from { transform: scale(0.25); opacity: 1; }
+  to { transform: scale(7); opacity: 0; }
+}
+.flash {
+  position: fixed;
+  inset: 0;
+  background: var(--c);
+  z-index: 59;
+  pointer-events: none;
+  animation: flashOut 0.55s steps(5, end) both;
+}
+@keyframes flashOut {
+  from { opacity: 0.38; }
+  to { opacity: 0; }
+}
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 80;
+  image-rendering: pixelated;
+}
+
+/* ---------------- Pikselinės slinkties juostos ---------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent2) var(--card-alt);
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: var(--card-alt); border-left: 2px solid var(--ink); }
+*::-webkit-scrollbar-thumb { background: var(--accent2); border: 2px solid var(--ink); }
+
+/* ---------------- Bendros animacijos ---------------- */
+@keyframes popIn {
+  0% { transform: scale(0.55); opacity: 0; }
+  70% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes bump {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+.pop-in { animation: popIn 0.38s steps(6, end) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .sr-track, .sr-hero, .deer {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

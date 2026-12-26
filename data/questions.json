@@ -1,0 +1,97 @@
+{
+  "title": "Kalėdinis protmūšis",
+  "rounds": [
+    {
+      "id": "christmas",
+      "type": "mc",
+      "theme": "christmas",
+      "title": "Kalėdinis",
+      "subtitle": "Šventinės tradicijos ir smagūs faktai",
+      "timeLimit": 25,
+      "rules": [
+        "Telefone pasirinkite atsakymą A, B, C arba D",
+        "Atsakymui turite 25 sekundes",
+        "Teisingas atsakymas – +1 taškas"
+      ],
+      "questions": [
+        {
+          "text": "Kiek patiekalų pagal lietuvių tradiciją dedama ant Kūčių stalo?",
+          "options": ["7", "9", "12", "15"],
+          "correct": 2
+        },
+        {
+          "text": "Kaip vadinami maži kepti sausainėliai, kuriuos per Kūčias valgome su aguonų pienu?",
+          "options": ["Kūčiukai (šližikai)", "Šakočiai", "Žagarėliai", "Meduoliai"],
+          "correct": 0
+        },
+        {
+          "text": "Kiek elnių (neskaitant Rudolfo) tempia Kalėdų Senelio roges pagal 1823 m. poemą „Šv. Mikalojaus apsilankymas“?",
+          "options": ["6", "10", "12", "8"],
+          "correct": 3
+        }
+      ]
+    },
+    {
+      "id": "buzzer",
+      "type": "buzzer",
+      "theme": "neon",
+      "title": "Bendras suvokimas",
+      "subtitle": "Kas greitesnis – tas laimi!",
+      "rules": [
+        "Žinote atsakymą? Spauskite BUZZER!",
+        "Atsako tik pirmoji paspaudusi komanda",
+        "Suklydus komanda užblokuojama, kitos gali bandyti"
+      ],
+      "questions": [
+        {
+          "text": "Kuri Saulės sistemos planeta turi daugiausiai atrastų palydovų?",
+          "answer": "Saturnas"
+        },
+        {
+          "text": "Kiek kaulų turi suaugusio žmogaus skeletas?",
+          "answer": "206"
+        },
+        {
+          "text": "Kuriais metais Lietuva įstojo į Europos Sąjungą?",
+          "answer": "2004 m. (gegužės 1 d.)"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "music",
+      "theme": "concert",
+      "title": "Muzikinis",
+      "subtitle": "Atpažinkite dainą iš iškarpos",
+      "timeLimit": 35,
+      "rules": [
+        "Klausykitės muzikos iškarpos",
+        "Telefone įrašykite atlikėją ir dainos pavadinimą",
+        "Vedėjas skiria +1 tašką už teisingą atsakymą"
+      ],
+      "questions": [
+        {
+          "audio": "audio/daina1.mp3",
+          "start": 0,
+          "clipLength": 30,
+          "artist": "Mariah Carey",
+          "song": "All I Want for Christmas Is You"
+        },
+        {
+          "audio": "audio/daina2.mp3",
+          "start": 0,
+          "clipLength": 30,
+          "artist": "Queen",
+          "song": "Bohemian Rhapsody"
+        },
+        {
+          "audio": "audio/daina3.mp3",
+          "start": 0,
+          "clipLength": 30,
+          "artist": "Antis",
+          "song": "Zombiai"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9232f">
+  <title>Protmūšis – TV ekranas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffd24c' d='M7 0h2v2H7zM6 2h4v2H6zM1 4h14v1H1zM2 5h12v1H2zM3 6h10v1H3zM4 7h8v2H4zM3 9h10v1H3zM3 10h4v1H3zm6 0h4v1H9zM2 11h4v1H2zm8 0h4v1h-4zM2 12h3v1H2zm9 0h3v1h-3zM1 13h2v1H1zm12 0h2v1h-2z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/PixelSleigh-LT.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tv.css">
+  <!-- QR kodų biblioteka (qrcodejs) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script type="module" src="js/tv-app.js"></script>
+</head>
+<body class="tv" data-theme="christmas">
+  <div id="bg-fx" aria-hidden="true"></div>
+
+  <div class="tv-shell">
+    <header class="tv-top">
+      <div class="brand">
+        <svg class="ico brand-ico" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h2v2H7zM6 2h4v2H6zM1 4h14v1H1zM2 5h12v1H2zM3 6h10v1H3zM4 7h8v2H4zM3 9h10v1H3zM3 10h4v1H3zm6 0h4v1H9zM2 11h4v1H2zm8 0h4v1h-4zM2 12h3v1H2zm9 0h3v1h-3zM1 13h2v1H1zm12 0h2v1h-2z"/></svg>
+        <span>PROTMŪŠIS</span>
+      </div>
+      <div class="round-label" id="round-label"></div>
+      <div class="scoreboard" id="scoreboard"></div>
+    </header>
+
+    <div id="banner" class="banner hidden"></div>
+
+    <main id="stage" class="stage"></main>
+
+    <footer class="control-bar">
+      <div class="cb-main" id="cb-main"></div>
+      <div class="cb-system">
+        <button class="cbtn icon-only" data-act="mute" id="btn-mute" title="Garsas (M)"></button>
+        <button class="cbtn icon-only" data-act="fullscreen" id="btn-fs" title="Visas ekranas (F)"></button>
+        <button class="cbtn icon-only" data-act="resync" id="btn-resync" title="Atnaujinti būseną iš duomenų bazės (R)"></button>
+        <button class="cbtn icon-only danger" data-act="reset" id="btn-reset" title="Atstatyti visą žaidimą"></button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <div id="start-overlay">
+    <div class="so-card">
+      <div class="so-icon">
+        <svg class="ico" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 0h2v1H7zM6 1h4v1H6zM5 2h6v1H5zM4 3h8v1H4zM6 4h4v1H6zM5 5h6v1H5zM4 6h8v1H4zM3 7h10v1H3zM5 8h6v1H5zM4 9h8v1H4zM3 10h10v1H3zM2 11h12v1H2zM1 12h14v1H1zM6 13h4v2H6zM5 15h6v1H5z"/></svg>
+      </div>
+      <h1>Kalėdinis Protmūšis</h1>
+      <p>Spustelėkite arba paspauskite bet kurį klavišą,<br>kad įjungtumėte garsą ir pradėtumėte.</p>
+      <div class="so-keys">
+        <span><kbd>Space</kbd> kitas žingsnis</span>
+        <span><kbd>R</kbd> atnaujinti būseną</span>
+        <span><kbd>F</kbd> visas ekranas</span>
+        <span><kbd>M</kbd> garsas</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="clip" preload="none"></audio>
+</body>
+</html>

@@ -1,0 +1,1060 @@
+/* =====================================================================
+   mobile.css – Pikselinio stiliaus (Pixel Art) mobilusis pultelis,
+   pritaikytas telefonams, planšetėms ir kompiuterių ekranams:
+   - Visada raudona antraštė su Kalėdų Senelio ir 3 elnių animacija
+   - Visada baltas sniego korpusas su krentančiomis snaigėmis
+   - Visada žalia poraštė su šoninėmis sniego pusnimis
+   ===================================================================== */
+html {
+  font-size: clamp(14px, 2.2vmin + 8px, 17px);
+  height: 100%;
+}
+
+body.phone {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+body.phone input,
+body.phone textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---------------- Raudona antraštė (Header) ---------------- */
+.p-head {
+  position: relative;
+  z-index: 6;
+  min-height: 4.35rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.85rem 1.45rem;
+}
+.p-team {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.p-brand {
+  display: inline-block;
+  padding: 0.24rem 0.58rem;
+  background: rgba(74, 8, 14, 0.86);
+  border: 2px solid #fff5ea;
+  box-shadow: 2px 2px 0 #3d070c;
+  font: 900 1.05rem/1.1 var(--font-display);
+  letter-spacing: 0.08em;
+  color: #fff8eb;
+}
+.p-team-icon {
+  width: 1.95rem;
+  height: 1.95rem;
+  background: var(--team);
+  color: #ffffff;
+  border: 2px solid #fff5ea;
+  box-shadow: 2px 2px 0 #3d070c;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex: none;
+}
+.p-team-name {
+  padding: 0.22rem 0.55rem;
+  background: rgba(74, 8, 14, 0.86);
+  border: 2px solid #fff5ea;
+  box-shadow: 2px 2px 0 #3d070c;
+  color: #fff8eb;
+  font: 800 0.98rem/1.15 var(--font-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.p-score {
+  font: 900 0.95rem/1.1 var(--font-display);
+  padding: 0.26rem 0.6rem;
+  background: #fffaf0;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 #3d070c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.p-score:empty { display: none; }
+.p-score.bump { animation: bump 0.4s steps(4, end); }
+
+.p-conn {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.35rem;
+  background: #ff5c68;
+  border: 2px solid #fff5ea;
+  box-shadow: 2px 2px 0 #3d070c;
+  flex: none;
+}
+.p-conn.on {
+  background: #3be07b;
+}
+
+/* Mobiliojoje antraštėje senelio rogės proporcingai kompaktiškesnės */
+body.phone .sr-hero {
+  right: 0.75rem;
+  height: 54%;
+  max-height: 28px;
+  min-height: 18px;
+  bottom: 4px;
+}
+
+/* ---------------- Viršutinė laikmačio juosta ir DEMO pranešimas ---------------- */
+.p-subbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.p-timer {
+  position: relative;
+  height: 0;
+  background: #e6dfd0;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.p-timer.on {
+  opacity: 1;
+  height: 0.55rem;
+  border-bottom: 2px solid var(--ink);
+}
+.p-timer-fill {
+  width: 100%;
+  height: 100%;
+  background: #1e7a44;
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+.p-timer-num {
+  position: absolute;
+  right: 0.65rem;
+  top: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  background: #fff8e4;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 900 0.85rem/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  pointer-events: none;
+}
+.p-timer.danger .p-timer-fill {
+  background: var(--bad);
+}
+.p-timer.danger .p-timer-num {
+  background: var(--bad);
+  color: #ffffff;
+  animation: bump 0.6s steps(2, end) infinite;
+}
+
+.p-banner {
+  padding: 0.28rem 0.75rem;
+  background: #fff3c4;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------------- Pagrindinis baltas konteineris ---------------- */
+.p-app {
+  position: relative;
+  z-index: 3;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.p-screen {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: min(42rem, 100%);
+  margin: 0 auto;
+  padding: 0.85rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  animation: pScreenIn 0.28s steps(5, end) both;
+}
+@keyframes pScreenIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------- Pikselinis paspaudimas ir vilnis ---------------- */
+.tap {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), opacity 0.15s;
+}
+.tap:active:not(:disabled) {
+  transform: translate(3px, 3px);
+}
+.ripple {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  pointer-events: none;
+  animation: rippleOut 0.45s steps(5, end) forwards;
+}
+@keyframes rippleOut {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ---------------- Centruoti ekranai (saugus centravimas be nukirpimo!) ---------------- */
+.center-msg {
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+.center-msg > :first-child { margin-top: auto; }
+.center-msg > :last-child { margin-bottom: auto; }
+
+.center-msg h1 {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #b9232f;
+  text-wrap: balance;
+}
+.center-msg p {
+  font-size: 0.98rem;
+  line-height: 1.4;
+  max-width: 24rem;
+}
+
+.spinner {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 4px solid #dfd7c5;
+  border-top-color: #c92a35;
+  animation: spin 0.8s steps(8, end) infinite;
+}
+
+.big-icon {
+  width: 4.6rem;
+  height: 4.6rem;
+  background: #fff8e4;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: #c92a35;
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  flex: none;
+}
+.big-icon.team-colored {
+  background: var(--team);
+  color: #ffffff;
+}
+.big-icon.pulse {
+  animation: pulseStep 1.2s steps(2, end) infinite;
+}
+@keyframes pulseStep {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ---------------- Komandos pasirinkimas (JOIN) – visi 3 blokai visada matomi! ---------------- */
+.join {
+  gap: 0.75rem;
+}
+.join > :first-child { margin-top: auto; }
+.join > :last-child { margin-bottom: auto; }
+
+.join h1 {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #b9232f;
+  text-align: center;
+}
+.notice {
+  padding: 0.55rem 0.85rem;
+  background: var(--bad-bg);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--bad);
+  color: #7a121b;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+.join-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+}
+.join-btn {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border: 3px solid var(--ink);
+  border-left: 9px solid var(--team);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #e3dccb,
+    4px 4px 0 var(--ink);
+  text-align: left;
+  animation: slideUp 0.32s steps(5, end) var(--d, 0s) both;
+}
+.join-btn:hover {
+  background: #fffaf0;
+}
+.join-btn.st-busy {
+  background: #f3efe6;
+  border-style: dashed;
+  border-left-style: solid;
+}
+.jb-icon {
+  width: 2.85rem;
+  height: 2.85rem;
+  background: var(--team);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  flex: none;
+}
+.jb-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+.jb-name {
+  font: 800 1.12rem/1.2 var(--font-display);
+  color: var(--ink);
+}
+.jb-members {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.jb-status {
+  font: 800 0.78rem/1.1 var(--font-display);
+  padding: 0.32rem 0.6rem;
+  background: var(--good-bg);
+  border: 2px solid var(--ink);
+  color: var(--good);
+  white-space: nowrap;
+  flex: none;
+}
+.join-btn.st-busy .jb-status {
+  background: #eae4d7;
+  color: var(--muted);
+}
+.join-btn.st-offline .jb-status {
+  background: #fff3c4;
+  color: #945d00;
+}
+
+/* Plačiame kompiuterio lange komandų kortelės gali išsidėstyti erdviau */
+@media (min-width: 900px) and (min-height: 520px) {
+  .p-screen {
+    max-width: 56rem;
+  }
+  .join-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .join-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    border-left: 3px solid var(--ink);
+    border-top: 9px solid var(--team);
+    padding: 1rem;
+  }
+  .jb-status {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}
+
+/* ---------------- LOBBY ir INTRO ---------------- */
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.members span {
+  padding: 0.3rem 0.65rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-left: 5px solid var(--team);
+  box-shadow: 2px 2px 0 var(--soft-shadow);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.others {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+.other {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.75rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+.other.on {
+  opacity: 1;
+  box-shadow: 3px 3px 0 var(--team);
+}
+.o-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  background: var(--team);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  flex: none;
+}
+.o-st {
+  margin-left: auto;
+  font-weight: 900;
+  color: var(--muted);
+}
+.other.on .o-st { color: var(--good); }
+
+.intro .intro-num {
+  font: 800 0.85rem/1 var(--font-display);
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  background: #c92a35;
+  padding: 0.38rem 0.9rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.rules {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+.rules li {
+  padding: 0.55rem 0.8rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-left: 6px solid #1e7a44;
+  box-shadow: 3px 3px 0 var(--soft-shadow);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.hint {
+  font-weight: 800;
+  color: #1e7a44;
+}
+
+/* ---------------- Klausimo antraštė pultelyje ---------------- */
+.p-q-label {
+  align-self: center;
+  font: 800 0.8rem/1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  background: #1e7a44;
+  padding: 0.32rem 0.8rem;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.p-q-text {
+  font: 700 1.08rem/1.32 var(--font-display);
+  text-align: center;
+  padding: 0.68rem 0.85rem;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-top: 5px solid #c92a35;
+  box-shadow: 3px 3px 0 var(--soft-shadow);
+  text-wrap: balance;
+}
+.p-q-text.small {
+  font-size: 0.98rem;
+  padding: 0.55rem 0.75rem;
+}
+
+/* ---------------- 1 TURAS: A / B / C / D ---------------- */
+.mc {
+  gap: 0.65rem;
+}
+.mc-grid {
+  flex: 1;
+  min-height: 13.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.mc-btn {
+  --oc: var(--opt0);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 0.55rem;
+  border: 3px solid var(--ink);
+  background: var(--oc);
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.35),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.22),
+    4px 4px 0 var(--ink);
+  color: #ffffff;
+  text-align: center;
+}
+.mc-btn.opt-1 { --oc: var(--opt1); }
+.mc-btn.opt-2 { --oc: var(--opt2); }
+.mc-btn.opt-3 { --oc: var(--opt3); }
+
+.mc-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.mc-letter {
+  width: 2.7rem;
+  height: 2.7rem;
+  background: #fffaf0;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font: 900 1.55rem/1 var(--font-display);
+  flex: none;
+}
+.mc-text {
+  font: 700 0.98rem/1.22 var(--font-display);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.mc-grid.locked .mc-btn:not(.chosen) {
+  opacity: 0.32;
+  filter: grayscale(0.65);
+  box-shadow: none;
+}
+.mc-btn.chosen {
+  outline: 4px solid #ffd55a;
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, 0.45),
+    5px 5px 0 var(--ink);
+  z-index: 2;
+}
+.p-status {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.42rem 0.7rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+}
+.p-status.ok {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+/* ---------------- 2 TURAS: PIKSELINIS BUZZERIS ---------------- */
+.bz {
+  gap: 0.75rem;
+}
+.bz-area {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 0;
+}
+.buzzer-btn {
+  position: relative;
+  width: min(68vw, 44vh, 16.5rem);
+  aspect-ratio: 1;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+}
+.bb-ring {
+  position: absolute;
+  inset: -10px;
+  border: 4px dashed #c92a35;
+  animation: buzzerPulse 1.2s steps(4, end) infinite;
+  pointer-events: none;
+}
+@keyframes buzzerPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.9; }
+  50% { transform: scale(1.04); opacity: 0.4; }
+}
+.bb-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 900 2.7rem/1 var(--font-display);
+  letter-spacing: 0.06em;
+  color: #fffdf7;
+  text-shadow: 3px 3px 0 #590910;
+  background: #d62834;
+  border: 5px solid var(--ink);
+  box-shadow:
+    inset 6px 6px 0 #ff7580,
+    inset -6px -6px 0 #8a111a,
+    0 10px 0 var(--ink),
+    0 14px 0 rgba(27, 40, 33, 0.2);
+  transition: transform 0.06s steps(2), box-shadow 0.06s steps(2);
+}
+.buzzer-btn:active .bb-face,
+.buzzer-btn.pressed .bb-face {
+  transform: translateY(8px);
+  box-shadow:
+    inset 4px 4px 0 #8a111a,
+    0 2px 0 var(--ink);
+}
+
+.buzz-result {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem 1.2rem;
+  background: #ffffff;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--soft-shadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.buzz-result.mine {
+  background: var(--good-bg);
+  border-color: var(--ink);
+  box-shadow: 6px 6px 0 var(--good);
+}
+.buzz-result.other {
+  border-top: 10px solid var(--other, #c92a35);
+}
+.buzz-result.other .br-icon {
+  width: 3.4rem;
+  height: 3.4rem;
+  background: var(--other, #c92a35);
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.buzz-result.locked {
+  background: var(--bad-bg);
+  box-shadow: 6px 6px 0 var(--bad);
+  color: #7a121b;
+}
+.br-big {
+  font: 900 1.75rem/1.15 var(--font-display);
+}
+.buzz-result.mine .br-big {
+  font-size: 2.05rem;
+  color: var(--good);
+}
+.br-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+.buzz-result.mine .br-sub { color: var(--ink); }
+
+/* ---------------- 3 TURAS: MUZIKA ---------------- */
+.mu {
+  gap: 0.75rem;
+}
+.mu.sent {
+  align-items: center;
+  text-align: center;
+}
+.mu.sent > :first-child { margin-top: auto; }
+.mu.sent > :last-child { margin-bottom: auto; }
+
+.mu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.mu-form.shake {
+  animation: shake 0.35s steps(4, end);
+}
+.mu-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font: 800 0.88rem/1.1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #b9232f;
+}
+.mu-form input {
+  width: 100%;
+  /* >= 16px iOS Safari apsaugai nuo automatinio priartinimo */
+  font: 700 max(16px, 1.05rem) / 1.3 var(--font-body);
+  color: var(--ink);
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: inset 3px 3px 0 #ebe4d4;
+  padding: 0.8rem 0.9rem;
+  outline: none;
+}
+.mu-form input::placeholder {
+  color: #93a199;
+}
+.mu-form input:focus {
+  border-color: #1e7a44;
+  background: #fffef9;
+}
+.send-btn {
+  margin-top: 0.25rem;
+  padding: 0.9rem 1.2rem;
+  border: 3px solid var(--ink);
+  background: #1e7a44;
+  color: #ffffff;
+  font: 900 1.15rem/1.1 var(--font-display);
+  box-shadow:
+    inset 3px 3px 0 #4db876,
+    inset -3px -3px 0 #114726,
+    4px 4px 0 var(--ink);
+}
+.send-btn:disabled { opacity: 0.55; }
+
+.sent-badge {
+  padding: 0.55rem 1.2rem;
+  background: #238c4e;
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font: 900 1.15rem/1 var(--font-display);
+}
+.sent-card {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--soft-shadow);
+  text-align: left;
+}
+.sent-card > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.sent-card .lbl {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.sent-card .val {
+  font: 700 1.1rem/1.25 var(--font-display);
+  word-break: break-word;
+}
+
+/* ---------------- ATSAKYMO ATSKLEIDIMAS (REVEAL) ---------------- */
+.reveal {
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+.reveal > :first-child { margin-top: auto; }
+.reveal > :last-child { margin-bottom: auto; }
+
+.res {
+  width: 100%;
+  max-width: 28rem;
+  padding: 1.2rem 1rem;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.res.good {
+  background: var(--good-bg);
+  box-shadow: 5px 5px 0 var(--good);
+}
+.res.bad {
+  background: var(--bad-bg);
+  box-shadow: 5px 5px 0 var(--bad);
+}
+.res-icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  font: 900 1.6rem/1 var(--font-display);
+  background: #f2ece0;
+  border: 3px solid var(--ink);
+}
+.res.good .res-icon { background: #238c4e; color: #ffffff; }
+.res.bad .res-icon { background: #c92a35; color: #ffffff; }
+.res-big { font: 900 1.65rem/1.15 var(--font-display); }
+.res-plus {
+  padding: 0.25rem 0.8rem;
+  background: #238c4e;
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  font: 800 0.95rem/1.1 var(--font-display);
+}
+.res-sub { font-size: 0.92rem; color: var(--muted); font-weight: 700; }
+
+.correct-line {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.75rem 0.95rem;
+  background: #fff8e4;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--soft-shadow);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.correct-line b { color: #b9232f; }
+
+/* ---------------- LENTELĖ IR FINALAS ---------------- */
+.lb,
+.final {
+  align-items: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+.lb > :first-child,
+.final > :first-child { margin-top: auto; }
+.lb > :last-child,
+.final > :last-child { margin-bottom: auto; }
+
+.lb-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.2rem;
+  background: #ffffff;
+  border: 3px solid var(--ink);
+  border-left: 8px solid var(--team);
+  box-shadow: 4px 4px 0 var(--team);
+}
+.lb-place {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: var(--team);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font: 900 1.45rem/1 var(--font-display);
+}
+.lb-me-text { font-size: 1.08rem; font-weight: 700; }
+.lb-me-text b { font: 900 1.35rem var(--font-display); color: #b9232f; }
+
+.lb-list {
+  width: 100%;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+.lb-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--soft-shadow);
+}
+.lb-row.me {
+  background: #fff9e6;
+  border-width: 3px;
+  box-shadow: 4px 4px 0 var(--team);
+}
+.lbr-place {
+  width: 1.7rem;
+  height: 1.7rem;
+  background: #f2ece0;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font: 800 0.88rem/1 var(--font-display);
+  flex: none;
+}
+.lbr-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  background: var(--team);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  flex: none;
+}
+.lbr-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font: 700 0.98rem/1.2 var(--font-display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lbr-score {
+  font: 900 1.18rem/1 var(--font-display);
+  color: var(--team);
+  font-variant-numeric: tabular-nums;
+}
+
+.final-place {
+  width: 4.8rem;
+  height: 4.8rem;
+  display: grid;
+  place-items: center;
+  font: 900 2.5rem/1 var(--font-display);
+  color: var(--ink);
+  background: #ffd55a;
+  border: 4px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.final-place.place-2 { background: #dfe5ee; }
+.final-place.place-3 { background: #e8a774; }
+.final h1 { font-size: 1.65rem; font-weight: 900; color: #b9232f; }
+.final-score { font-size: 1.1rem; }
+.final-score b { font: 900 1.6rem var(--font-display); color: #1e7a44; }
+
+/* ---------------- Žalia poraštė (Footer) – VISADA MATOMA ---------------- */
+.p-foot {
+  position: relative;
+  z-index: 5;
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.p-foot-brand {
+  font: 700 0.82rem/1.1 var(--font-display);
+  letter-spacing: 0.1em;
+  color: #dff5e7;
+}
+.link-btn {
+  background: #fffaf0;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 #0a2915;
+  font: 700 0.82rem/1.1 var(--font-body);
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+.link-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #0a2915;
+}
+
+.p-toast {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(3.4rem + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  padding: 0.7rem 1rem;
+  background: #fff8e4;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s steps(4, end), transform 0.2s steps(4, end);
+}
+.p-toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* Žemi telefonai ir žemi naršyklės langai */
+@media (max-height: 640px) {
+  .p-head { min-height: 3.5rem; padding: 0.35rem 0.75rem 1.05rem; }
+  .p-screen { padding: 0.5rem 0.8rem 0.65rem; }
+  .mc-grid { min-height: 11rem; gap: 0.5rem; }
+  .mc-letter { width: 2.2rem; height: 2.2rem; font-size: 1.3rem; }
+  .buzzer-btn { width: min(56vw, 38vh, 13rem); }
+  .bb-face { font-size: 2.2rem; }
+  .big-icon { width: 3.6rem; height: 3.6rem; font-size: 1.9rem; }
+  .join { gap: 0.45rem; }
+  .join h1 { font-size: 1.2rem; }
+  .join-list { gap: 0.45rem; }
+  .join-btn { padding: 0.5rem 0.7rem; }
+  .jb-icon { width: 2.2rem; height: 2.2rem; font-size: 1.25rem; }
+  .p-foot { min-height: 2.2rem; padding: 0.28rem 0.8rem; }
+}

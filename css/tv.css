@@ -1221,6 +1221,11 @@ body.tv .sr-hero {
   border-color: var(--good);
   box-shadow: 6px 6px 0 var(--good);
 }
+.mu-card.half-awarded {
+  background: #fffcf0;
+  border-color: #d9910b;
+  box-shadow: 6px 6px 0 #d9910b;
+}
 .mu-card.no-answer .muc-field { opacity: 0.6; }
 .muc-head {
   display: flex;
@@ -1254,6 +1259,13 @@ body.tv .sr-hero {
   border: 2px solid var(--ink);
   position: relative;
 }
+.muc-field.match {
+  background: var(--good-bg);
+  border-color: var(--good);
+}
+.muc-field.miss {
+  background: var(--bad-bg);
+}
 .muc-label {
   font-size: 0.82rem;
   text-transform: uppercase;
@@ -1267,36 +1279,65 @@ body.tv .sr-hero {
 }
 .muc-field.empty .muc-val { color: var(--muted); }
 .muc-field.match::after {
-  content: "≈ sutampa";
+  content: "✓ +0.5";
   position: absolute;
   right: 0.55rem;
   top: 0.4rem;
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.82rem;
+  font-weight: 900;
   color: var(--good);
 }
+.muc-field.miss::after {
+  content: "✗";
+  position: absolute;
+  right: 0.55rem;
+  top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--bad);
+}
 
-.award-btn {
+.muc-score-box {
   margin-top: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  padding: 0.7rem;
-  border: 3px solid var(--ink);
-  background: #fff8e4;
-  box-shadow: 3px 3px 0 var(--ink);
-  font: 800 1.18rem var(--font-display);
-  cursor: pointer;
+  flex-direction: column;
+  gap: 0.45rem;
 }
-.award-btn:hover { background: #ffecb8; }
-.award-btn .aw-on { display: none; }
-.mu-card.awarded .award-btn {
+.muc-verdict {
+  padding: 0.55rem 0.7rem;
+  border: 3px solid var(--ink);
+  background: #f2ece0;
+  color: var(--muted);
+  font: 900 1.2rem/1.1 var(--font-display);
+  text-align: center;
+}
+.mu-card.awarded .muc-verdict {
   background: #238c4e;
   color: #ffffff;
 }
-.mu-card.awarded .aw-on { display: inline; }
-.mu-card.awarded .aw-off { display: none; }
+.mu-card.half-awarded .muc-verdict {
+  background: #ffd55a;
+  color: var(--ink);
+}
+.muc-adjust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.adj-btn {
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  font: 800 0.88rem/1 var(--font-display);
+  cursor: pointer;
+}
+.adj-btn:hover { background: #fff3c4; }
+.adj-btn.sel {
+  background: var(--ink);
+  color: #fffdf7;
+}
 
 .mu-correct {
   align-self: center;

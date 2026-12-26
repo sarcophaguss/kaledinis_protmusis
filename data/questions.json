@@ -6,7 +6,7 @@
       "type": "mc",
       "theme": "christmas",
       "title": "Kalėdinis",
-      "subtitle": "Šventinės tradicijos ir smagūs faktai",
+      "subtitle": "Šventinės tradicijos, filmai ir smagūs faktai",
       "timeLimit": 25,
       "rules": [
         "Telefone pasirinkite atsakymą A, B, C arba D",
@@ -20,14 +20,74 @@
           "correct": 2
         },
         {
-          "text": "Kaip vadinami maži kepti sausainėliai, kuriuos per Kūčias valgome su aguonų pienu?",
-          "options": ["Kūčiukai (šližikai)", "Šakočiai", "Žagarėliai", "Meduoliai"],
+          "text": "Į kokį Europos miestą Kalėdoms išskrenda Kevino šeima pirmajame filme „Vienas namuose“?",
+          "options": ["Londoną", "Paryžių", "Romą", "Berlyną"],
+          "correct": 1
+        },
+        {
+          "text": "Kaip vadinami maži kepti kepinėliai, kuriuos per Kūčias tradiciškai valgome su aguonų pienu?",
+          "options": ["Kūčiukai (šližikai)", "Šakočiai", "Žagarėliai", "Skruzdėlynai"],
           "correct": 0
         },
         {
-          "text": "Kiek elnių (neskaitant Rudolfo) tempia Kalėdų Senelio roges pagal 1823 m. poemą „Šv. Mikalojaus apsilankymas“?",
+          "text": "Kiek elnių (neskaitant Rudolfo) tempia Kalėdų Senelio roges klasikinėje 1823 m. poemoje?",
           "options": ["6", "10", "12", "8"],
           "correct": 3
+        },
+        {
+          "text": "Kurioje šalyje XVI amžiuje atsirado tradicija namuose puošti Kalėdų eglutę?",
+          "options": ["Švedijoje", "Vokietijoje", "Anglijoje", "Prancūzijoje"],
+          "correct": 1
+        },
+        {
+          "text": "Kaip vadinasi žalias gauruotas personažas, bandęs pavogti Kalėdas iš Kvilio gyventojų?",
+          "options": ["Skruidžas", "Šrekas", "Grinčas", "Krampusas"],
+          "correct": 2
+        },
+        {
+          "text": "Kurio prekės ženklo 1931 m. reklamos kampanija įtvirtino šiuolaikinį raudonai ir baltai vilkinčio Kalėdų Senelio įvaizdį?",
+          "options": ["Coca-Cola", "Pepsi", "Nestlé", "Cadbury"],
+          "correct": 0
+        },
+        {
+          "text": "Kokia kalėdinė daina 1965 m. tapo pačiu pirmuoju muzikos kūriniu, atliktu kosmose („Gemini 6“ erdvėlaivyje)?",
+          "options": ["Silent Night", "White Christmas", "Deck the Halls", "Jingle Bells"],
+          "correct": 3
+        },
+        {
+          "text": "Kurioje šalyje milijonai šeimų per Kalėdas pagal populiarią tradiciją valgo šventinę vakarienę iš „KFC“?",
+          "options": ["Pietų Korėjoje", "Japonijoje", "Australijoje", "Kanadoje"],
+          "correct": 1
+        },
+        {
+          "text": "Po kokiu šventiniu augalu su baltomis uogomis atsistoję žmonės pagal vakarietišką tradiciją turi pasibučiuoti?",
+          "options": ["Bugieniu", "Puansetija", "Amalu", "Kadagiu"],
+          "correct": 2
+        },
+        {
+          "text": "Ką lietuviai per Kūčių vakarienę tradiciškai traukia iš po baltos staltiesės, spėdami ateinančius metus?",
+          "options": ["Šieno šiaudą", "Eglės šakelę", "Sidabrinę monetą", "Cinamono lazdelę"],
+          "correct": 0
+        },
+        {
+          "text": "Kuriais metais duetas „Wham!“ išleido legendinį kalėdinį hitą „Last Christmas“?",
+          "options": ["1979 m.", "1989 m.", "1994 m.", "1984 m."],
+          "correct": 3
+        },
+        {
+          "text": "Kaip vadinasi P. Čaikovskio kalėdinis baletas, kuriame mergaitės Klaros žaislas atgyja ir kovoja su Pelių karaliumi?",
+          "options": ["Gulbių ežeras", "Spragtukas", "Miegančioji gražuolė", "Sniego karalienė"],
+          "correct": 1
+        },
+        {
+          "text": "Kokios spalvos uogas brandina tradicinis kalėdinis augalas dygialapis bugienis (angl. holly)?",
+          "options": ["Raudonos", "Baltos", "Mėlynos", "Auksinės"],
+          "correct": 0
+        },
+        {
+          "text": "Kurioje šalyje, Rovaniemio mieste ties poliariniu ratu, yra įsikūręs oficialus Kalėdų Senelio kaimelis?",
+          "options": ["Norvegijoje", "Islandijoje", "Suomijoje", "Švedijoje"],
+          "correct": 2
         }
       ]
     },
@@ -52,8 +112,36 @@
           "answer": "206"
         },
         {
-          "text": "Kuriais metais Lietuva įstojo į Europos Sąjungą?",
-          "answer": "2004 m. (gegužės 1 d.)"
+          "text": "Kuriais metais Lietuva įstojo į Europos Sąjungą ir NATO?",
+          "answer": "2004 m."
+        },
+        {
+          "text": "Koks yra vienintelis pasaulyje žinduolis, gebantis aktyviai skraidyti?",
+          "answer": "Šikšnosparnis"
+        },
+        {
+          "text": "Koks cheminis elementas periodinėje lentelėje žymimas simboliu „Au“?",
+          "answer": "Auksas"
+        },
+        {
+          "text": "Kuri yra ilgiausia Lietuvos upė?",
+          "answer": "Nemunas"
+        },
+        {
+          "text": "Kiek vienos komandos žaidėjų vienu metu žaidžia krepšinio aikštelėje?",
+          "answer": "5"
+        },
+        {
+          "text": "Koks miestas yra Australijos sostinė?",
+          "answer": "Kanbera"
+        },
+        {
+          "text": "Koks vandenynas yra pats didžiausias ir giliausias Žemėje?",
+          "answer": "Ramusis vandenynas"
+        },
+        {
+          "text": "Kiek stygų turi standartinė klasikinė arba akustinė gitara?",
+          "answer": "6"
         }
       ]
     },
@@ -62,12 +150,12 @@
       "type": "music",
       "theme": "concert",
       "title": "Muzikinis",
-      "subtitle": "Atpažinkite dainą iš iškarpos",
+      "subtitle": "Atpažinkite atlikėją ir dainą iš iškarpos",
       "timeLimit": 35,
       "rules": [
         "Klausykitės muzikos iškarpos",
-        "Telefone įrašykite atlikėją ir dainos pavadinimą",
-        "Vedėjas skiria +1 tašką už teisingą atsakymą"
+        "Įrašykite atlikėją ir (arba) dainą – didžiosios raidės ir kableliai nesvarbu",
+        "Teisingas atlikėjas +0.5 tšk., teisinga daina +0.5 tšk. (abu – +1 tšk.)"
       ],
       "questions": [
         {

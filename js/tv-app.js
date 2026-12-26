@@ -152,14 +152,18 @@ function patch(obj) {
 }
 
 // ---------------------------------------------------------------------
-//  Taškai
+//  Taškai (palaikomi ir pusiniai taškai: 0.5, 1, 1.5 ir t. t.)
 // ---------------------------------------------------------------------
+const ptsOf = (v) => (typeof v === "number" ? v : v ? 1 : 0);
+const fmtPts = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
 function computeScores(g, excludeRound = null) {
   const s = { t1: 0, t2: 0, t3: 0 };
   for (const [qid, obj] of Object.entries(g?.awards || {})) {
     if (excludeRound !== null && qid.startsWith(`r${excludeRound}q`)) continue;
-    for (const t of TEAM_IDS) if (obj && obj[t]) s[t]++;
+    for (const t of TEAM_IDS) if (obj && obj[t]) s[t] += ptsOf(obj[t]);
   }
+  for (const t of TEAM_IDS) s[t] = Math.round(s[t] * 10) / 10;
   return s;
 }
 
@@ -242,7 +246,16 @@ async function toReveal() {
     upd.reveal = { answerText: Q.answer };
     upd.buzzer = null;
   } else {
-    upd.reveal = { artist: Q.artist, song: Q.song };
+    const winners = {};
+    const breakdown = {};
+    for (const t of TEAM_IDS) {
+      const a = g.answers?.[t]?.qid === qid ? g.answers[t] : null;
+      const res = gradeMusicAnswer(a, Q);
+      breakdown[t] = { artistOk: res.artistOk, songOk: res.songOk };
+      if (res.points > 0) winners[t] = res.points;
+    }
+    upd.reveal = { artist: Q.artist, song: Q.song, breakdown };
+    upd[`awards/${qid}`] = Object.keys(winners).length ? winners : null;
   }
   await patch(upd);
   local.transitioning = false;
@@ -276,13 +289,24 @@ async function judgeWrong() {
   local.transitioning = false;
 }
 
-function toggleAward(t) {
+function setAward(arg) {
+  const g = game;
+  if (!g || g.state !== "REVEAL" || curRound(g).type !== "music") return;
+  const [t, rawPts] = String(arg || "").split(":");
+  if (!TEAM_IDS.includes(t)) return;
+  const pts = Number(rawPts);
+  if (![0, 0.5, 1].includes(pts)) return;
+  if (pts > 0) sfx.correct();
+  else sfx.wrong();
+  set(gRef(`awards/${g.questionId}/${t}`), pts > 0 ? pts : null).catch((e) => toast(e.message));
+}
+
+function cycleAward(t) {
   const g = game;
   if (!g || g.state !== "REVEAL" || curRound(g).type !== "music" || !TEAM_IDS.includes(t)) return;
-  const on = !!g.awards?.[g.questionId]?.[t];
-  if (on) sfx.wrong();
-  else sfx.correct();
-  set(gRef(`awards/${g.questionId}/${t}`), on ? null : true).catch((e) => toast(e.message));
+  const cur = ptsOf(g.awards?.[g.questionId]?.[t]);
+  const nextPts = cur === 0 ? 0.5 : cur === 0.5 ? 1 : 0;
+  setAward(`${t}:${nextPts}`);
 }
 
 function toLeaderboard() {
@@ -446,10 +470,8 @@ function handleTransitions(p, g) {
         break;
       }
       case "REVEAL": {
-        const type = curRound(g).type;
-        const anyAward = Object.keys(g.awards?.[g.questionId] || {}).length > 0;
-        if (type === "music") sfx.reveal();
-        else if (anyAward) sfx.correct();
+        const anyAward = Object.values(g.awards?.[g.questionId] || {}).some((v) => ptsOf(v) > 0);
+        if (anyAward) sfx.correct();
         else sfx.wrong();
         break;
       }
@@ -601,7 +623,7 @@ function renderTop(g) {
       void chip.offsetWidth;
       chip.classList.add("bump");
     }
-    el.textContent = shown;
+    el.textContent = fmtPts(shown);
     lastScores[t] = shown;
   });
 }
@@ -658,7 +680,9 @@ function renderControls(g) {
       break;
     case "REVEAL": {
       const last = g.q + 1 >= R.questions.length;
-      hint = R.type === "music" ? "Pažymėkite taškus po kortelėmis (1 / 2 / 3)" : `Klausimas ${g.q + 1} / ${R.questions.length}`;
+      hint = R.type === "music"
+        ? "Taškai suskaičiuoti automatiškai (1 / 2 / 3 – koreguoti)"
+        : `Klausimas ${g.q + 1} / ${R.questions.length}`;
       if (R.type === "music") btns += cbtn("playClip", "↻ Groti dar kartą", { kbd: "P" });
       btns += cbtn("next", last ? "🏆 Rezultatai ▶" : "Kitas klausimas ▶", { cls: "primary", kbd: "Space" });
       break;
@@ -698,7 +722,8 @@ const actions = {
   skip: () => toReveal(),
   playClip: () => playClip(),
   next: () => next(),
-  toggleAward: (t) => toggleAward(t),
+  setAward: (arg) => setAward(arg),
+  toggleAward: (t) => cycleAward(t),
   restart: () => resetGame(),
   mute: () => { setMuted(!isMuted()); updateMuteBtn(); toast(isMuted() ? "🔇 Garsas išjungtas" : "🔊 Garsas įjungtas"); },
   fullscreen: () => toggleFullscreen(),
@@ -751,7 +776,7 @@ function setupInput() {
     else if (k === "a" && type === "buzzer" && g.state !== "REVEAL") actions.showAnswer();
     else if (k === "s" && type === "buzzer" && g.state !== "REVEAL") toReveal();
     else if (k === "p" && type === "music") playClip();
-    else if (["1", "2", "3"].includes(k) && type === "music" && g.state === "REVEAL") toggleAward(TEAM_IDS[Number(k) - 1]);
+    else if (["1", "2", "3"].includes(k) && type === "music" && g.state === "REVEAL") cycleAward(TEAM_IDS[Number(k) - 1]);
   });
 
   document.addEventListener("fullscreenchange", () => {
@@ -1348,25 +1373,40 @@ async function playClip() {
   }
 }
 
-function similar(a, b) {
-  const A = normalizeText(a);
-  const B = normalizeText(b);
-  if (!A || !B) return false;
-  if (A === B) return true;
-  if ((A.length >= 4 && B.includes(A)) || (B.length >= 4 && A.includes(B))) return true;
-  // Levenšteino atstumas (leidžia smulkias rašybos klaidas)
-  const m = A.length;
-  const n = B.length;
-  if (Math.abs(m - n) > Math.max(2, Math.floor(Math.max(m, n) * 0.25))) return false;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
-  for (let i = 1; i <= m; i++) {
-    const cur = [i];
-    for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
-    }
-    prev = cur;
+function cleanMusicNorm(s) {
+  return normalizeText(String(s || "").replace(/\([^)]*\)/g, " "))
+    .replace(/^the\s+/, "")
+    .trim();
+}
+
+function matchesMusicValue(userInput, target, aliases = []) {
+  const u = cleanMusicNorm(userInput);
+  if (!u) return false;
+  const uCompact = u.replace(/\s+/g, "");
+  const candidates = [target, ...(Array.isArray(aliases) ? aliases : [])];
+  for (const cand of candidates) {
+    const c = cleanMusicNorm(cand);
+    if (!c) continue;
+    if (u === c) return true;
+    if (uCompact.length >= 2 && uCompact === c.replace(/\s+/g, "")) return true;
   }
-  return prev[n] <= Math.max(1, Math.floor(Math.max(m, n) * 0.2));
+  return false;
+}
+
+function gradeMusicAnswer(a, Q) {
+  if (!a) return { artistOk: false, songOk: false, points: 0 };
+  let artistOk = matchesMusicValue(a.artist, Q.artist, Q.artistAliases);
+  let songOk = matchesMusicValue(a.song, Q.song, Q.songAliases);
+  if (!artistOk && !songOk) {
+    const swappedArtist = matchesMusicValue(a.song, Q.artist, Q.artistAliases);
+    const swappedSong = matchesMusicValue(a.artist, Q.song, Q.songAliases);
+    if (swappedArtist || swappedSong) {
+      artistOk = swappedArtist;
+      songOk = swappedSong;
+    }
+  }
+  const points = (artistOk ? 0.5 : 0) + (songOk ? 0.5 : 0);
+  return { artistOk, songOk, points };
 }
 
 // ---------------------------------------------------------------------
@@ -1395,9 +1435,15 @@ function viewMusic(g) {
             <div class="muc-head"><span class="muc-icon">${iconSvg(tm.icon)}</span><span class="muc-name">${esc(tm.name)}</span></div>
             <div class="muc-field" data-f="artist"><span class="muc-label">Atlikėjas</span><span class="muc-val">—</span></div>
             <div class="muc-field" data-f="song"><span class="muc-label">Daina</span><span class="muc-val">—</span></div>
-            <button class="award-btn" data-act="toggleAward" data-arg="${t}">
-              <span class="aw-off">+1 Taškas</span><span class="aw-on">✓ +1 skirtas</span><kbd>${i + 1}</kbd>
-            </button>
+            <div class="muc-score-box">
+              <div class="muc-verdict">0 taškų</div>
+              <div class="muc-adjust">
+                <button class="adj-btn" data-act="setAward" data-arg="${t}:0">0</button>
+                <button class="adj-btn" data-act="setAward" data-arg="${t}:0.5">+0.5</button>
+                <button class="adj-btn" data-act="setAward" data-arg="${t}:1">+1</button>
+                <kbd>${i + 1}</kbd>
+              </div>
+            </div>
           </div>`;
         }).join("")}
       </div>
@@ -1434,15 +1480,26 @@ function viewMusic(g) {
         TEAM_IDS.forEach((t) => {
           const card = el.querySelector(`.mu-card[data-team="${t}"]`);
           const a = g.answers?.[t]?.qid === qid ? g.answers[t] : null;
+          const bd = rv.breakdown?.[t] || gradeMusicAnswer(a, rv);
+          const pts = ptsOf(g.awards?.[qid]?.[t]);
           ["artist", "song"].forEach((f) => {
             const field = card.querySelector(`.muc-field[data-f="${f}"]`);
             const val = a?.[f]?.trim();
+            const ok = f === "artist" ? !!bd.artistOk : !!bd.songOk;
             field.querySelector(".muc-val").textContent = val || "—";
             field.classList.toggle("empty", !val);
-            field.classList.toggle("match", !!val && similar(val, rv[f]));
+            field.classList.toggle("match", ok);
+            field.classList.toggle("miss", !!val && !ok);
           });
           card.classList.toggle("no-answer", !a);
-          card.classList.toggle("awarded", !!g.awards?.[qid]?.[t]);
+          card.classList.toggle("awarded", pts >= 1);
+          card.classList.toggle("half-awarded", pts > 0 && pts < 1);
+          const verdict = card.querySelector(".muc-verdict");
+          verdict.textContent = pts >= 1 ? "✓ +1 taškas" : pts > 0 ? `✓ +${fmtPts(pts)} taško` : "✗ 0 taškų";
+          $$(".adj-btn", card).forEach((b) => {
+            const bp = Number(b.dataset.arg.split(":")[1]);
+            b.classList.toggle("sel", bp === pts);
+          });
         });
       } else {
         setTeamStatus(el, (t) => answeredNow(g, t)
@@ -1461,7 +1518,8 @@ function countUp(node, from, to, ms) {
   const step = (t) => {
     const k = Math.min(1, (t - t0) / ms);
     const e = 1 - Math.pow(1 - k, 3);
-    node.textContent = Math.round(from + (to - from) * e);
+    const val = k < 1 ? Math.round((from + (to - from) * e) * 2) / 2 : to;
+    node.textContent = fmtPts(val);
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -1480,11 +1538,11 @@ function viewLeaderboard(g) {
     <div class="lb-bars">
       ${ranked.map((r) => {
         const tm = teamOf(g, r.t);
-        const gain = scores[r.t] - prev[r.t];
+        const gain = Math.round((scores[r.t] - prev[r.t]) * 10) / 10;
         return `<div class="lb-col place-${r.place}" data-team="${r.t}" style="--team:${tm.color}">
           <div class="lb-track">
             <div class="lb-bar" style="height:${pct(prev[r.t])}%">
-              <div class="lb-top"><span class="lb-score">${prev[r.t]}</span>${gain > 0 ? `<span class="lb-gain">+${gain}</span>` : ""}</div>
+              <div class="lb-top"><span class="lb-score">${fmtPts(prev[r.t])}</span>${gain > 0 ? `<span class="lb-gain">+${fmtPts(gain)}</span>` : ""}</div>
             </div>
           </div>
           <div class="lb-team">
@@ -1534,7 +1592,7 @@ function viewFinal(g) {
             ${pos === 1 ? `<div class="pc-crown">${iconSvg("crown")}</div>` : ""}
             <div class="pc-icon">${iconSvg(tm.icon)}</div>
             <div class="pc-name">${esc(tm.name)}</div>
-            <div class="pc-score">${r.score} <small>tšk.</small></div>
+            <div class="pc-score">${fmtPts(r.score)} <small>tšk.</small></div>
             <div class="pc-members">${(tm.members || []).map(esc).join(" · ")}</div>
           </div>
           <div class="pc-block"><span class="pc-place">${r.place}</span></div>

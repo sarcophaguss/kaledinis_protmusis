@@ -107,7 +107,6 @@ document.addEventListener("visibilitychange", () => {
 mountHeaderRunner($("#p-head"));
 mountFooterSnowdrifts($("#p-foot"));
 setBackgroundFX($("#bg-fx"), "christmas", { light: true });
-$("#leave").addEventListener("click", leaveTeam);
 setupTapFeedback();
 requestAnimationFrame(loop);
 
@@ -167,19 +166,6 @@ function ensurePresence() {
     }
   }
   if (!c || c.deviceId !== session.deviceId || !c.online) claim(t);
-}
-
-async function leaveTeam() {
-  const t = myTeam();
-  if (!t) return;
-  if (!confirm("Atsijungti nuo komandos ir pasirinkti kitą?")) return;
-  try {
-    await onDisconnect(ref(db, `game/connections/${t}/online`)).cancel();
-    await set(ref(db, `game/connections/${t}/online`), false);
-  } catch { /* */ }
-  session.teamId = null;
-  saveSession();
-  render();
 }
 
 // ---------------------------------------------------------------------
@@ -264,17 +250,23 @@ function haptics(p, g) {
     if (g.state === "BUZZED" && g.buzzer?.team !== t) vibrate([20, 30, 20]);
     if (g.state === "QUESTION" && p.state === "BUZZED" && !g.lockedOutTeams?.[t]) vibrate([40, 40, 120]);
   }
-  const was = !!p.awards?.[g.questionId]?.[t];
-  const is = !!g.awards?.[g.questionId]?.[t];
-  if (!was && is) vibrate([80, 50, 80, 50, 200]);
+  const was = ptsOf(p.awards?.[g.questionId]?.[t]);
+  const is = ptsOf(g.awards?.[g.questionId]?.[t]);
+  if (is > was) vibrate([80, 50, 80, 50, 200]);
 }
 
 // ---------------------------------------------------------------------
 //  Atvaizdavimas
 // ---------------------------------------------------------------------
+const ptsOf = (v) => (typeof v === "number" ? v : v ? 1 : 0);
+const fmtPts = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
 function computeScores(g) {
   const s = { t1: 0, t2: 0, t3: 0 };
-  for (const obj of Object.values(g?.awards || {})) for (const t of TEAM_IDS) if (obj && obj[t]) s[t]++;
+  for (const obj of Object.values(g?.awards || {})) {
+    for (const t of TEAM_IDS) if (obj && obj[t]) s[t] += ptsOf(obj[t]);
+  }
+  for (const t of TEAM_IDS) s[t] = Math.round(s[t] * 10) / 10;
   return s;
 }
 function rankTeams(g) {
@@ -326,16 +318,12 @@ function render() {
 
 function renderHeader(g, t) {
   const head = $("#p-head");
-  const leaveBtn = $("#leave");
-  const footBrand = $("#p-foot-brand");
   if (!t) {
     head.classList.remove("has-team");
     head.querySelector(".p-team").innerHTML = `<span class="p-brand">PROTMŪŠIS</span>`;
     head.querySelector(".p-team").dataset.sig = "";
     head.querySelector(".p-score").textContent = "";
     document.body.style.removeProperty("--team");
-    leaveBtn.classList.add("hidden");
-    footBrand?.classList.remove("hidden");
     return;
   }
   const tm = teamOf(g, t);
@@ -346,16 +334,13 @@ function renderHeader(g, t) {
   if (teamEl.dataset.sig !== html) { teamEl.innerHTML = html; teamEl.dataset.sig = html; }
   const score = computeScores(g)[t];
   const sEl = head.querySelector(".p-score");
-  const txt = `${score} tšk.`;
+  const txt = `${fmtPts(score)} tšk.`;
   if (sEl.textContent !== txt) {
     sEl.textContent = txt;
     sEl.classList.remove("bump");
     void sEl.offsetWidth;
     sEl.classList.add("bump");
   }
-  const canLeave = ["LOBBY", "ROUND_INTRO", "LEADERBOARD"].includes(g.state);
-  leaveBtn.classList.toggle("hidden", !canLeave);
-  footBrand?.classList.toggle("hidden", canLeave);
 }
 
 function renderConn() {
@@ -422,8 +407,9 @@ function vJoin(g) {
           ${TEAM_IDS.map((t, i) => {
             const tm = teamOf(g, t);
             const st = connStatus(g, t);
-            const label = { free: "Laisva", mine: "Laisva", busy: "Užimta · perimti?", offline: "Atsijungė · perimti" }[st];
-            return `<button class="join-btn tap st-${st}" data-team="${t}" style="--team:${tm.color}; --d:${i * 0.08}s">
+            const busy = st === "busy";
+            const label = { free: "Laisva", mine: "Laisva", busy: "Užimta 🔒", offline: "Atsijungė · prisijungti" }[st];
+            return `<button class="join-btn tap st-${st}" data-team="${t}" ${busy ? "disabled" : ""} style="--team:${tm.color}; --d:${i * 0.08}s">
               <span class="jb-icon">${iconSvg(tm.icon)}</span>
               <span class="jb-body">
                 <span class="jb-name">${esc(tm.name)}</span>
@@ -436,10 +422,9 @@ function vJoin(g) {
       </section>`);
       el.addEventListener("click", (e) => {
         const b = e.target.closest(".join-btn");
-        if (!b) return;
+        if (!b || b.disabled) return;
         const t = b.dataset.team;
-        if (connStatus(game, t) === "busy" &&
-            !confirm(`„${teamOf(game, t).name}“ jau prisijungusi kitu telefonu. Perimti komandą į šį telefoną?`)) return;
+        if (connStatus(game, t) === "busy") return;
         claim(t);
       });
       return el;
@@ -633,10 +618,11 @@ function vMusic(g, t) {
 function vReveal(g, t) {
   const qid = g.questionId;
   const type = g.current?.type;
-  const awarded = !!g.awards?.[qid]?.[t];
+  const pts = ptsOf(g.awards?.[qid]?.[t]);
+  const awarded = pts > 0;
   const rv = g.reveal || {};
   return {
-    key: `rv-${qid}-${awarded ? 1 : 0}-${JSON.stringify(rv)}`,
+    key: `rv-${qid}-${pts}-${JSON.stringify(rv)}`,
     build() {
       let body = "";
       if (type === "mc") {
@@ -648,7 +634,7 @@ function vReveal(g, t) {
             : `<div class="res bad pop-in"><div class="res-icon">⏱</div><div class="res-big">Neatsakėte</div></div>`;
         body = `${head}<div class="correct-line">Teisingas atsakymas: <b>${LETTERS[rv.correct] ?? "?"}</b> – ${esc(rv.answerText || "")}</div>`;
       } else if (type === "buzzer") {
-        const winner = TEAM_IDS.find((x) => g.awards?.[qid]?.[x]);
+        const winner = TEAM_IDS.find((x) => ptsOf(g.awards?.[qid]?.[x]) > 0);
         const head = awarded
           ? `<div class="res good pop-in"><div class="res-icon">✓</div><div class="res-big">Puiku!</div><div class="res-plus">+1 taškas</div></div>`
           : winner
@@ -657,9 +643,13 @@ function vReveal(g, t) {
         body = `${head}<div class="correct-line">Atsakymas: <b>${esc(rv.answerText || "")}</b></div>`;
       } else {
         const a = g.answers?.[t]?.qid === qid ? g.answers[t] : null;
-        const head = awarded
-          ? `<div class="res good pop-in"><div class="res-icon">✓</div><div class="res-big">Teisingai!</div><div class="res-plus">+1 taškas</div></div>`
-          : `<div class="res neutral"><div class="res-big">Vedėjas vertina…</div><div class="res-sub">Žiūrėkite į TV ekraną</div></div>`;
+        const head = pts >= 1
+          ? `<div class="res good pop-in"><div class="res-icon">✓</div><div class="res-big">Puikiai!</div><div class="res-plus">+1 taškas</div></div>`
+          : pts > 0
+            ? `<div class="res good pop-in"><div class="res-icon">✓</div><div class="res-big">Pusė taško!</div><div class="res-plus">+${fmtPts(pts)} taško</div></div>`
+            : a
+              ? `<div class="res bad pop-in"><div class="res-icon">✗</div><div class="res-big">Neteisingai</div><div class="res-sub">0 taškų</div></div>`
+              : `<div class="res bad pop-in"><div class="res-icon">⏱</div><div class="res-big">Neatsakėte</div><div class="res-sub">0 taškų</div></div>`;
         body = `${head}
           <div class="sent-card">
             <div><span class="lbl">Jūsų atlikėjas</span><span class="val">${esc(a?.artist || "—")}</span></div>
@@ -670,21 +660,21 @@ function vReveal(g, t) {
       return h(`<section class="reveal">${body}</section>`);
     },
     mount() {
-      if (awarded) confetti({ duration: 1800, count: 80, colors: [teamOf(g, t).color, "#c92a35", "#1e7a44", "#e6a117"] });
+      if (awarded) confetti({ duration: 1800, count: pts >= 1 ? 85 : 45, colors: [teamOf(g, t).color, "#c92a35", "#1e7a44", "#e6a117"] });
     }
   };
 }
 
 function vLeaderboard(g, t) {
   const ranked = rankTeams(g);
-  const sig = ranked.map((r) => `${r.t}${r.score}`).join("");
+  const sig = ranked.map((r) => `${r.t}${r.score}`).join("|");
   const me = ranked.find((r) => r.t === t);
   return {
     key: `lb-${g.round}-${sig}`,
     build: () => h(`<section class="lb">
       <div class="lb-me pop-in">
         <div class="lb-place">${me.place}</div>
-        <div class="lb-me-text">vieta · <b>${me.score}</b> tšk.</div>
+        <div class="lb-me-text">vieta · <b>${fmtPts(me.score)}</b> tšk.</div>
       </div>
       <div class="lb-list">
         ${ranked.map((r) => {
@@ -693,7 +683,7 @@ function vLeaderboard(g, t) {
             <span class="lbr-place">${r.place}</span>
             <span class="lbr-icon">${iconSvg(tm.icon)}</span>
             <span class="lbr-name">${esc(tm.name)}</span>
-            <span class="lbr-score">${r.score}</span>
+            <span class="lbr-score">${fmtPts(r.score)}</span>
           </div>`;
         }).join("")}
       </div>
@@ -705,14 +695,14 @@ function vLeaderboard(g, t) {
 function vFinal(g, t) {
   const ranked = rankTeams(g);
   const me = ranked.find((r) => r.t === t);
-  const sig = ranked.map((r) => `${r.t}${r.score}`).join("");
+  const sig = ranked.map((r) => `${r.t}${r.score}`).join("|");
   const titles = { 1: "🏆 Nugalėjote!", 2: "🥈 Antroji vieta!", 3: "🥉 Trečioji vieta!" };
   return {
     key: `final-${sig}`,
     build: () => h(`<section class="final">
       <div class="final-place place-${me.place} pop-in">${me.place}</div>
       <h1>${titles[me.place] || ""}</h1>
-      <p class="final-score"><b>${me.score}</b> tšk.</p>
+      <p class="final-score"><b>${fmtPts(me.score)}</b> tšk.</p>
       <div class="lb-list">
         ${ranked.map((r) => {
           const tm = teamOf(g, r.t);
@@ -720,7 +710,7 @@ function vFinal(g, t) {
             <span class="lbr-place">${r.place}</span>
             <span class="lbr-icon">${iconSvg(tm.icon)}</span>
             <span class="lbr-name">${esc(tm.name)}</span>
-            <span class="lbr-score">${r.score}</span>
+            <span class="lbr-score">${fmtPts(r.score)}</span>
           </div>`;
         }).join("")}
       </div>

@@ -160,14 +160,14 @@
       "questions": [
         {
           "audio": "audio/daina1.mp3",
-          "start": 1,
+          "start": 0,
           "clipLength": 35,
           "artist": "Mariah Carey",
           "song": "My All"
         },
         {
           "audio": "audio/daina2.mp3",
-          "start": 14,
+          "start": 0,
           "clipLength": 35,
           "artist": "Duke Dumont",
           "artistAliases": ["Duke Demont"],
@@ -193,7 +193,7 @@
         },
         {
           "audio": "audio/daina5.mp3",
-          "start": 1,
+          "start": 0,
           "clipLength": 35,
           "artist": "Free Finga",
           "artistAliases": ["Free Finga ir Evita Cololo", "Free Finga feat Evita Cololo", "Free Finga Evita Cololo"],
@@ -211,7 +211,7 @@
         },
         {
           "audio": "audio/daina7.mp3",
-          "start": 1,
+          "start": 0,
           "clipLength": 35,
           "artist": "Frank Ocean",
           "song": "Sweet Life"
@@ -235,7 +235,7 @@
         },
         {
           "audio": "audio/daina10.mp3",
-          "start": 1,
+          "start": 0,
           "clipLength": 35,
           "artist": "Lauris Reiniks",
           "artistAliases": ["Lauris Reinikis"],

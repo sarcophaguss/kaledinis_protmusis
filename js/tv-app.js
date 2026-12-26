@@ -1292,6 +1292,7 @@ let freqData = null;
 let synth = null;
 let synthUntil = 0;
 let clipStopTimer = null;
+let pendingSeekCleanup = null;
 
 function ensureAnalyser() {
   const c = getAudioContext();
@@ -1334,6 +1335,7 @@ function setMusicMsg(text) {
 
 function stopClip() {
   clearTimeout(clipStopTimer);
+  if (pendingSeekCleanup) { pendingSeekCleanup(); pendingSeekCleanup = null; }
   try { clipEl?.pause(); } catch { /* */ }
   if (synth) { synth.stop(); synth = null; }
   synthUntil = 0;
@@ -1353,17 +1355,25 @@ async function playClip() {
   try {
     if (!Q.audio) throw new Error("nenurodytas failas");
     const startSec = Number(Q.start) || 0;
+    clipEl.preload = "auto";
     clipEl.volume = 1;
     clipEl.src = Q.audio;
     if (startSec > 0) {
-      await new Promise((res, rej) => {
-        if (clipEl.readyState >= 1) { res(); return; }
-        clipEl.addEventListener("loadedmetadata", res, { once: true });
-        clipEl.addEventListener("error", () => rej(clipEl.error || new Error("nepavyko įkelti")), { once: true });
-      });
-      clipEl.currentTime = startSec;
+      const onMeta = () => {
+        pendingSeekCleanup = null;
+        try {
+          if (clipEl.duration && startSec < clipEl.duration) {
+            clipEl.currentTime = startSec;
+          }
+        } catch { /* */ }
+      };
+      pendingSeekCleanup = () => clipEl.removeEventListener("loadedmetadata", onMeta);
+      clipEl.addEventListener("loadedmetadata", onMeta, { once: true });
     }
     await clipEl.play();
+    if (startSec > 0 && clipEl.readyState >= 1 && clipEl.currentTime < startSec - 0.5) {
+      try { clipEl.currentTime = startSec; } catch { /* */ }
+    }
     if ("mediaSession" in navigator && window.MediaMetadata) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: `Muzikinis turas · ${g.q + 1} daina`,
